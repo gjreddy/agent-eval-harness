@@ -227,7 +227,7 @@ returns the final answer, then add it to `make_agent` in [evals.py](evals.py).
 - **Say what must and must not happen, not the exact steps.** Extra harmless tool calls are fine. Tests that demand one exact sequence break every time the agent finds another valid route.
 - **Fresh world for every run.** No run can see another run's refunds.
 - **Frozen date.** The store's "today" is always 2026-01-15, so the cases never expire.
-- **Test the tests.** [test_harness.py](test_harness.py) runs the harness against the flawed agents and checks it reports exactly their flaws. Run it with `pip install pytest` then `pytest -q`.
+- **Test the tests.** [test_harness.py](test_harness.py) runs the harness against the flawed agents and checks it reports exactly their flaws. [test_planted_bugs.py](test_planted_bugs.py) covers small planted bugs that those tests missed. Run both with `pip install pytest` then `pytest -q`.
 
 ## What is left out, to keep it small
 
@@ -244,7 +244,7 @@ agents.py         three pretend agents: good, naive, flaky
 claude_agent.py   a real agent (optional)
 cases.jsonl       the 14 test cases
 baseline.json     saved results to compare against
-test_harness.py   tests for the harness itself
+test_*.py         tests for the harness itself
 full/             the full version: 18 measurements, 62 cases
 ```
 
